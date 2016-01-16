@@ -1,7 +1,7 @@
 WMV配信(H.264+AAC or MP3)のやり方  
   
 需要  
-WMV配信(H.264+AAC)がWMPで再生できるコーデックを見つけました。  
+WMV配信(H.264+AAC)をWMPで再生できるコーデックを見つけました。  
 AXIS H.264 Video Decoder（最新verは5.0.12.0）と  
 AXIS AAC Audio Decoder（最新verは4.0.0.0）です  
 両方ともインストールをすれば、WMPでWMV配信(H.264+AAC)が視聴することが出来ます。  
