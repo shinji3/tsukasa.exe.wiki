@@ -48,8 +48,8 @@ OBSの放送設定の設定は
 プレイパス/ストリームキー：livestream   
   
 ビデオのエンコーダーはx264を使いましょう。  
-QuickSyncだとKagamin2で配信は出来ますがKagamin2でリレーが出来ません。  
-Nvidia NVENCは未確認。※なんでも実況で配信する場合の話でPeercastで配信する場合はどれでも大丈夫だと思う  
+QuickSyncだと画面がバグります。
+Nvidia NVENCは未確認。  
   
 ステップ3  
 配信をしよう  
