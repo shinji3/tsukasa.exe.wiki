@@ -48,8 +48,7 @@ OBSの放送設定の設定は
 プレイパス/ストリームキー：livestream   
   
 ビデオのエンコーダーはx264を使いましょう。  
-QuickSyncだと画面がバグります。
-Nvidia NVENCは未確認。  
+QuickSyncだと画面がバグります。Nvidia NVENCは未確認。
   
 ステップ3  
 配信をしよう  
