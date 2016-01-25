@@ -68,8 +68,8 @@ FLV2WMV.batを実行する※IM状態が正常になれば成功
 その5  
 http://localhost:8080/のURLで配信が視聴できます。  
 
-WMV(mpeg4+MP3)でも配信が出来ます。  
-以下は配信例。配信例6がオススメです。
+コーデックをインストールしなくても見れるWMV(mpeg4+MP3)でも配信が出来ます。  
+以下は配信例。画質と重さのバランス的には配信例6がオススメです。
 
 設定例0  
 ffmpeg -rtbufsize 10M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 2000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -qcomp 0.7 -qblur 0.3 -qsquish 1 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd+qp_rd -last_pred 6 -cmp 2 -subcmp 2 -precmp 2 -dia_size -1 -pre_dia_size -1 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf_stream -map 0:a -map 0:v - | tsukasa http://127.0.0.1:8080/
