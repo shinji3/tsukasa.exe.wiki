@@ -33,6 +33,10 @@ del "C:\Program Files (x86)\Axis Communications\Components\AxAacDec.dll"
 regsvr32 /u "C:\Program Files\Axis Communications\Components\AxAacDec.dll"  
 del "C:\Program Files\Axis Communications\Components\AxAacDec.dll"
 
+コーデックのバージョン情報の確認はWMPのバージョン情報からテクニカル サポート情報をクリックして  
+ビデオ コーデックの欄にあるAXIS H.264 Video Decoderの所にバージョン情報が書いてあります。  
+オーディオ コーデックの欄にあるAXIS AAC Audio Decoderの所にバージョン情報が書いてあります。  
+
 ステップ1  
 必要なものをダウンロードしよう  
   
