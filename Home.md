@@ -14,24 +14,24 @@ AXIS H.264 Video Decoderのアンインストール方法
 コマンドプロンプトを管理者として実行して下のコマンドを実行
 
 64bit OSの場合は  
-regsvr32 /u "C:/Program Files (x86)/Axis Communications/Components/AxH264Dec.dll"  
-del "C:/Program Files (x86)/Axis Communications/Components/AxH264Dec.dll"
+regsvr32 /u "C:\Program Files (x86)\Axis Communications\Components\AxH264Dec.dll"  
+del "C:\Program Files (x86)\Axis Communications\Components\AxH264Dec.dll"
 
 32bit OSの場合は  
-regsvr32 /u "C:/Program Files/Axis Communications/Components/AxH264Dec.dll"  
-del "C:/Program Files/Axis Communications/Components/AxH264Dec.dll"
+regsvr32 /u "C:\Program Files\Axis Communications\Components\AxH264Dec.dll"  
+del "C:\Program Files\Axis Communications\Components\AxH264Dec.dll"
 
 AXIS AAC Audio Decoderのアンインストール方法
 
 コマンドプロンプトを管理者として実行して下のコマンドを実行
 
 64bit OSの場合は  
-regsvr32 /u "C:/Program Files (x86)/Axis Communications/Components/AxAacDec.dll"  
-del "C:/Program Files (x86)/Axis Communications/Components/AxAacDec.dll"
+regsvr32 /u "C:\Program Files (x86)\Axis Communications\Components\AxAacDec.dll"  
+del "C:\Program Files (x86)\Axis Communications\Components\AxAacDec.dll"
 
 32bit OSの場合は  
-regsvr32 /u "C:/Program Files/Axis Communications/Components/AxAacDec.dll"  
-del "C:/Program Files/Axis Communications/Components/AxAacDec.dll"
+regsvr32 /u "C:\Program Files\Axis Communications\Components\AxAacDec.dll"  
+del "C:\Program Files\Axis Communications\Components\AxAacDec.dll"
 
 ステップ1  
 必要なものをダウンロードしよう  
