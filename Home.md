@@ -60,6 +60,7 @@ http://nginx-win.ecsds.eu/download/nginx%201.7.12.1%20Lizard.zip
   
 OBSをインストールする  
 nginxの圧縮ファイルを解凍する  
+※日本語パスが入るとエラーで起動しないので日本語パスが入らない所に解凍して下さい  
   
 tsukasa.exeの圧縮ファイルを解凍して  
 nginxのconfフォルダの中にnginx.confを置く  
