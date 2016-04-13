@@ -67,6 +67,8 @@ nginxのconfフォルダの中にnginx.confを置く
 nginx.exeと同じフォルダにnginx-start.batとnginx-stop.batを置く  
   
 ffmpegの圧縮ファイルを解凍してtsukasa.exeと同じフォルダにffmpeg.exeを置く  
+※7zの圧縮ファイルは7-Zipで解凍できます  
+https://sevenzip.osdn.jp/
   
 Kagamin2の圧縮ファイルを解凍する  
 Kagamin2の設定で「Push配信有効」にチェックを入れる  
