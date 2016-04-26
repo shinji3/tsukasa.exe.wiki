@@ -44,7 +44,7 @@ Open Broadcaster Software※略称はOBS
 https://obsproject.com/  
   
 ffmpeg  
-http://ffmpeg.zeranoe.com/builds/  
+https://sourceforge.net/projects/mplayer-win32/files/FFmpeg/  
   
 tsukasa.exe  
 https://github.com/shinji3/tsukasa.exe/releases  
@@ -52,20 +52,10 @@ https://github.com/shinji3/tsukasa.exe/releases
 Kagamin2 v2.1.15  
 http://kgm.fam.cx/index.php?%B6%C0%C3%D6%A4%AD%BE%ECv2  
   
-nginx 1.7.12.1 ※最新のnginxはrtmpモジュールが使えません  
-http://nginx-win.ecsds.eu/download/nginx%201.7.12.1%20Lizard.zip  
-  
 ステップ2  
 初期設定をしよう  
   
-OBSをインストールする  
-nginxの圧縮ファイルを解凍する  
-※日本語パスが入るとエラーで起動しないので日本語パスが入らない所に解凍して下さい  
-  
-tsukasa.exeの圧縮ファイルを解凍して  
-nginxのconfフォルダの中にnginx.confを置く  
-nginx.exeと同じフォルダにnginx-start.batとnginx-stop.batを置く  
-  
+tsukasa.exeの圧縮ファイルを解凍する  
 ffmpegの圧縮ファイルを解凍してtsukasa.exeと同じフォルダにffmpeg.exeを置く  
 ※7zの圧縮ファイルは7-Zipで解凍できます  
 https://sevenzip.osdn.jp/
@@ -73,7 +63,8 @@ https://sevenzip.osdn.jp/
 Kagamin2の圧縮ファイルを解凍する  
 Kagamin2の設定で「Push配信有効」にチェックを入れる  
 Kagamin2の設定で「使用ポートの登録」を8888から8080に変える
-  
+
+OBSをインストールする  
 OBSの放送設定の設定は  
 サーバー：rtmp://127.0.0.1:1935/live  
 プレイパス/ストリームキー：livestream   
@@ -84,20 +75,17 @@ Nvidia NVENCはハードウェアが無いので未確認です。誰か教え�
   
 ステップ3  
 配信をしよう  
-  
+
 その1  
-nginx-start.batを実行してnginxを起動する※nginxの終了はnginx-stop.bat  
-  
+Kagamin2を起動してURLを入れるテキストボックスを空欄にして接続ボタンを押す※IM状態がPUSH配信待機中になれば成功  
+
 その2  
-OBSを起動して配信開始  
+tsukasa.batを実行する
   
 その3  
-Kagamin2を起動してURLを入れるテキストボックスを空欄にして接続ボタンを押す※IM状態がPUSH配信待機中になれば成功  
+OBSを起動して配信開始※IM状態が正常になれば成功  
   
 その4  
-FLV2WMV.batを実行する※IM状態が正常になれば成功  
-  
-その5  
 http://localhost:8080/のURLで配信が視聴できます。  
 PeerCast Stationを使ってる場合は開発版を使わないと配信できません。次に出る安定板なら配信できます。
 
