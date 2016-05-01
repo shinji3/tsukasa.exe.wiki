@@ -88,7 +88,26 @@ OBSを起動して配信開始※IM状態が正常になれば成功
   
 その4  
 http://localhost:8080/のURLで配信が視聴できます。  
-PeerCast Stationを使ってる場合は開発版を使わないと配信できません。次に出る安定板なら配信できます。
+
+PeerCastの話  
+PeerCast Stationを使ってる場合は開発版を使わないと配信できません。次に出る安定板なら配信できます  
+WMV配信(H.264+AAC or MP3)の配信はFLVと同時配信も簡単に出来ます  
+
+OBSの放送設定の設定は  
+サーバー：rtmp://127.0.0.1:1936/live  
+プレイパス/ストリームキー：livestream   
+
+にして
+
+tsukasa.batをメモ帳で開いて  
+ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1935/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080/  
+こうなってるのを  
+ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f flv rtmp://localhost/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080/  
+こうして下さい
+
+あとはPeerCast StationでソースはRTMP Source  
+ストリームURLはrtmp://localhost/live/livestream  
+でFLV配信の設定をしてステップ3の配信のやり方で配信できます  
 
 これでWMV配信(H.264+AAC or MP3)の配信方法の説明は終わりです  
 ここから下はtsukasa.exeでこういうことも出来るよ的な感じのオマケです  
