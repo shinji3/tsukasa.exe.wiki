@@ -75,7 +75,7 @@ QuickSyncだと最新のデコーダーだと画面がバグります。デコ�
 Nvidia NVENCはハードウェアが無いので未確認です。誰か教えてください。
   
 AXIS AAC Audio Decoderの話  
-HE-AACには対応していません。OBS Classicでは気にする必要がありませんが、  
+HE-AACには対応していません。OBS Classicでは気にする必要はありませんが、  
 OBS StudioではiTunesもしくはQuickTimeをインストールしてるときに  
 音声ビットレートが80もしくは64以下だとHE-AACになってWMPで音声を再生出来ません  
 解決方法は音声ビットレートを72もしくは96以上にするとAAC-LCになってWMPで音声を再生出来ます  
