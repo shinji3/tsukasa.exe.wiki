@@ -1,10 +1,10 @@
-WMV配信(H.264+AAC or MP3)のやり方  
+WMV(H264+AAC or MP3)配信のやり方  
   
 需要  
-WMV配信(H.264+AAC)をWMPで再生できるコーデックを見つけました。  
+WMV(H264+AAC)配信をWMPで再生できるコーデックを見つけました。  
 AXIS H.264 Video Decoder（最新verは5.0.12.0だけどQuick Syncで表示がバグるみたいだから4.0.0.0を推奨）と  
 AXIS AAC Audio Decoder（最新verは4.0.0.0）です  
-両方ともインストールをすれば、WMPでWMV配信(H.264+AAC)が視聴することが出来ます。  
+両方ともインストールをすれば、WMPでWMV(H264+AAC)配信が視聴することが出来ます。  
 MP3についてはコーデックをインストールしなくても視聴することが出来ます。  
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらずループもしません。  
 WMP以外だとpcwmpとかPeerstPlayerとかVLCとかmpvでも再生することが出来ます。  
@@ -98,7 +98,7 @@ http://localhost:8080/のURLで配信が視聴できます。
 
 PeerCastの話  
 PeerCast Stationを使ってる場合は開発版を使わないと配信できません。次に出る安定板なら配信できます  
-WMV配信(H.264+AAC or MP3)の配信はFLVと同時配信も簡単に出来ます  
+WMV(H264+AAC or MP3)配信の配信はFLVと同時配信も簡単に出来ます  
 
 OBSの放送設定の設定は  
 サーバー：rtmp://127.0.0.1:1936/live  
@@ -116,7 +116,7 @@ ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f
 ストリームURLはrtmp://localhost/live/livestream  
 でFLV配信の設定をしてステップ3の配信のやり方で配信できます  
 
-これでWMV配信(H.264+AAC or MP3)の配信方法の説明は終わりです  
+これでWMV(H264+AAC or MP3)配信の配信方法の説明は終わりです  
 ここから下はtsukasa.exeでこういうことも出来るよ的な感じのオマケです  
 
 コーデックをインストールしなくても見れるWMV(mpeg4+MP3)でも配信が出来ます。  
