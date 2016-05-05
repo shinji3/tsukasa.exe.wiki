@@ -40,10 +40,10 @@ del "C:\Program Files\Axis Communications\Components\AxAacDec.dll"
 ステップ1  
 必要なものをダウンロードしよう  
   
-Open Broadcaster Software※略称はOBS  
+Open Broadcaster Software※略称はOBSです。個人的にはClassicの方がオススメ  
 https://obsproject.com/  
   
-ffmpeg  
+RTMPDumpが含まれていないffmpeg※下のリンクのffmpegはRTMPDumpが含まれていません  
 https://sourceforge.net/projects/mplayer-win32/files/FFmpeg/  
   
 tsukasa.exe  
