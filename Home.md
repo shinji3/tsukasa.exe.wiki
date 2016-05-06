@@ -6,7 +6,7 @@ AXIS H.264 Video Decoder（最新verは5.0.12.0だけどQuick Syncで表示が�
 AXIS AAC Audio Decoder（最新verは4.0.0.0）です  
 両方ともインストールをすれば、WMPでWMV(H264+AAC)配信が視聴することが出来ます。  
 MP3についてはコーデックをインストールしなくても視聴することが出来ます。  
-ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらずループもしません。  
+ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません。  
 WMP以外だとpcwmpとかPeerstPlayerとかVLCとかmpvでも再生することが出来ます。  
 
 AXIS H.264 Video Decoderのアンインストール方法
