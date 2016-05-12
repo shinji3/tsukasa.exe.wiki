@@ -82,6 +82,12 @@ OBS StudioではiTunesもしくはQuickTimeをインストールしてるとき�
 解決方法は音声ビットレートを72もしくは96以上にするとAAC-LCになってWMPで音声を再生出来ます  
 もしくはiTunesとQuickTimeをアンインストールしましょう。そうすれば、どのビットレートでもWMPで音声を再生出来ます  
 
+Silverlightの話
+例えばIPが127.0.0.1でポートが8080だとこんな感じのURLをSilverlightのプレイヤーに読み込ませれば再生出来ます  
+mms://127.0.0.1:8080/?stream-switch  
+
+/?stream-switchが重要でこれが無いとKagamin2で再生することが出来ない  
+
 ステップ3  
 配信をしよう  
 
