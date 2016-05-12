@@ -83,7 +83,8 @@ OBS StudioではiTunesもしくはQuickTimeをインストールしてるとき�
 もしくはiTunesとQuickTimeをアンインストールしましょう。そうすれば、どのビットレートでもWMPで音声を再生出来ます  
 
 Silverlightの話  
-例えばIPが127.0.0.1でポートが8080だとこんな感じのURLをSilverlightのプレイヤーに読み込ませれば再生出来ます  
+例えばIPが127.0.0.1でポートが8080でKagamin2で配信してる場合は  
+こんな感じのURLをSilverlightのプレイヤーに読み込ませれば再生出来ます  
 mms://127.0.0.1:8080/?stream-switch  
 
 /?stream-switchが重要でこれが無いとKagamin2で再生することが出来ない  
