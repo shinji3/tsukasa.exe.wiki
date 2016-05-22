@@ -7,8 +7,16 @@ AXIS AAC Audio Decoder（最新verは4.0.0.0）です
 両方ともインストールをすれば、WMPでWMV(H264+AAC)配信が視聴することが出来ます。  
 MP3についてはコーデックをインストールしなくても視聴することが出来ます。  
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません。  
-WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます。  
-コーデックを入れなくてもVLCとかmpvとかSilverlightで再生することが出来ます。  
+WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
+コーデックを入れなくてもVLCとかmpvでも再生することが出来ます  
+
+コーデックを入れなくてもSilverlightを使えば再生出来ます  
+下のサイトでSilverlightのプレイヤーでなん実の配信を見ることが出来るサイトです  
+http://shinji3.github.io/  
+
+WMV(H264+AAC)配信をする時は配信URLと一緒にこんな感じの  
+URLを貼りつければコーデックを入れてない人でも再生が出来ます  
+http://shinji3.github.io/?url=配信URL  
 
 AXIS H.264 Video Decoderのアンインストール方法
 
