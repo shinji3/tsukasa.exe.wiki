@@ -10,8 +10,14 @@ MP3についてはコーデックをインストールしなくても視聴す�
 WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
 コーデックを入れなくてもVLCとかmpvでも再生することが出来ます  
 
+AndroidはVLC for Androidで再生することが出来ます  
+https://play.google.com/store/apps/details?id=org.videolan.vlc  
+
+iOSはVLC for Mobileで再生することが出来ます  
+https://itunes.apple.com/jp/app/vlc-for-mobile/id650377962  
+
 コーデックを入れなくてもSilverlightを使えば再生出来ます  
-下のサイトでSilverlightのプレイヤーでなん実の配信を見ることが出来るサイトです  
+下のサイトでSilverlightのプレイヤーでなん実の配信を再生することが出来るサイトです  
 http://shinji3.github.io/  
 
 WMV(H264+AAC)配信をする時は配信URLと一緒にこんな感じの  
