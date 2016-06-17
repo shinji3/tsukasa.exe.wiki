@@ -23,7 +23,7 @@ http://shinji3.github.io/
 
 WMV(H264+AAC)配信をする時は配信URLと一緒にこんな感じの  
 URLを貼りつければコーデックを入れてない人でも再生が出来ます  
-http://shinji3.github.io/?url=配信URL  
+http://shinji3.github.io/?url=URLエンコードをした配信URL  
 
 AXIS H.264 Video Decoderのアンインストール方法
 
