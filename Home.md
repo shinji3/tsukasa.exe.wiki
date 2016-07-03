@@ -120,7 +120,7 @@ OBSを起動して配信開始※IM状態が正常になれば成功
 http://localhost:8080/のURLで配信が視聴できます。  
 
 PeerCastの話  
-PeerCast Stationを使ってる場合は開発版を使わないと配信できません。次に出る安定板なら配信できます  
+PeerCast Stationを使ってる場合は最新の安定板か開発版を使わないと配信できません  
 WMV(H264+AAC or MP3)配信の配信はFLVと同時配信も簡単に出来ます  
 
 OBSの放送設定の設定は  
