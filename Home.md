@@ -138,3 +138,11 @@ ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f
 あとはPeerCast StationでソースはRTMP Source  
 ストリームURLはrtmp://localhost/live/livestream  
 でFLV配信の設定をしてステップ3の配信のやり方で配信できます  
+
+※上級者向けffmpegのみでの配信方法
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -vtag H264 -x264-params repeat-headers=1 -preset veryfast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
+
+-vtag H264と-x264-params repeat-headers=1が無いとWMPとSilverlightで再生できないことがあります  
+video="動画デバイス":audio="音声デバイス"を自分の環境に合わせて設定してください  
+-b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
+-b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
