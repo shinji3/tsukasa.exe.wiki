@@ -4,12 +4,15 @@ WMV(H264+AAC or MP3)配信のやり方
 WMV(H264+AAC)配信をWMPで再生できるコーデックを見つけました  
 2ちゃんねるのなんでも実況V板にある【ﾃﾝﾌﾟﾚ】鏡募集、実況ﾃｽﾄ、質問、代行ｽﾚ【必読】のスレにコーデックのURLがあります  
 AXIS H.264 Video Decoder（最新verは5.0.12.0だけどQuick Syncで表示がバグるみたいだから4.0.0.0を推奨）と  
-AXIS AAC Audio Decoder（最新verは4.0.0.0）です  
+AAC ACM Codec（AXIS AAC Audio Decoder（最新verは4.0.0.0）と違ってHE-AACが再生可能）です  
 両方ともインストールをすれば、WMPでWMV(H264+AAC)配信が視聴することが出来ます。  
 MP3についてはコーデックをインストールしなくても視聴することが出来ます。  
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません。  
 WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
 コーデックを入れなくてもVLCとかmpvでも再生することが出来ます  
+
+AAC ACM Codec（x64（64-bit）版ではなくx86（32-bit）版をインストールして下さい）  
+http://gral.y0.pl/~fcchandler/AACACM/
 
 AndroidはVLC for Androidで再生することが出来ます  
 https://play.google.com/store/apps/details?id=org.videolan.vlc  
@@ -51,7 +54,7 @@ del "C:\Program Files\Axis Communications\Components\AxAacDec.dll"
 
 コーデックのバージョン情報の確認はWMPのバージョン情報からテクニカル サポート情報をクリックして  
 ビデオ コーデックの欄にあるAXIS H.264 Video Decoderの所にバージョン情報が書いてあります。  
-オーディオ コーデックの欄にあるAXIS AAC Audio Decoderの所にバージョン情報が書いてあります。  
+オーディオ コーデックの欄にあるAAC ACM Codecの所にバージョン情報が書いてあります。  
 
 ステップ1  
 必要なものをダウンロードしよう  
