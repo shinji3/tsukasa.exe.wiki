@@ -23,6 +23,9 @@ http://をmmsh://に変えて配信URLを開けば再生出来ます
 iOSはVLC for Mobileで再生することが出来ます  
 https://itunes.apple.com/jp/app/vlc-for-mobile/id650377962  
 
+※左のメニューからネットワークストリームを選んで  
+http://をmmsh://かmms://に変えて配信URLを開けば再生出来ます  
+
 コーデックを入れなくてもSilverlightを使えば再生出来ます  
 下のサイトでSilverlightのプレイヤーでなん実の配信を再生することが出来るサイトです  
 http://shinji3.github.io/  
