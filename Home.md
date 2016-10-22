@@ -9,7 +9,8 @@ AAC ACM Codec（AXIS AAC Audio Decoder（最新verは4.0.0.0）と違ってHE-AA
 MP3についてはコーデックをインストールしなくても視聴することが出来ます。  
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません。  
 WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
-コーデックを入れなくてもVLCとかmpvでも再生することが出来ます  
+コーデックを入れなくてもDirectShowベースのプレイヤー(HE-AAC再生可能。プレイヤーはPCRPlayerとかGesPlayerとか)とか  
+Silverlight(HE-AAC再生不可能)とかVLC(HE-AAC再生可能)とかmpv(HE-AAC再生可能)でも再生することが出来ます  
 
 AAC ACM Codec（x64（64-bit）版ではなくx86（32-bit）版をインストールして下さい）  
 http://gral.y0.pl/~fcchandler/AACACM/
