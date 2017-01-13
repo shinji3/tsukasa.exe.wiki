@@ -172,6 +172,8 @@ http://www.free-codecs.com/download/vp3.htm
 https://svn.xiph.org/trunk/vp32  
 AVIzlib ※ソースなし、VFW、FFMPEGでエンコードとデコードが出来る  
 https://web.archive.org/web/20060206233046/http://www.geocities.co.jp/Playtown-Denei/2837/LRC.htm  
+AVImszh ※ソースなし、VFW、FFMPEGでデコードが出来る  
+https://web.archive.org/web/20060206233046/http://www.geocities.co.jp/Playtown-Denei/2837/LRC.htm  
 
 MMSプロトコルに対応している音声コーデック一覧  
 AXIS AAC Audio Decoder　※ソースなし、DMO、HE-AACには対応していない  
