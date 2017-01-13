@@ -170,6 +170,8 @@ https://github.com/umezawatakeshi/utvideo
 VP3 ※ソースあり、VFW、FFMPEGでデコードが出来る  
 http://www.free-codecs.com/download/vp3.htm  
 https://svn.xiph.org/trunk/vp32  
+VP7 ※ソースなし、VFW、FFMPEGでデコードが出来る  
+http://www.free-codecs.com/download/vp7.htm  
 AVIzlib ※ソースなし、VFW、FFMPEGでエンコードとデコードが出来る  
 https://web.archive.org/web/20060206233046/http://www.geocities.co.jp/Playtown-Denei/2837/LRC.htm  
 AVImszh ※ソースなし、VFW、FFMPEGでデコードが出来る  
