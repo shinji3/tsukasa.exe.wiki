@@ -170,12 +170,14 @@ https://github.com/umezawatakeshi/utvideo
 VP3 ※ソースあり、VFW、FFMPEGでデコードが出来る  
 http://www.free-codecs.com/download/vp3.htm  
 https://svn.xiph.org/trunk/vp32  
+VP6 ※ソースなし、VFW、FFMPEGでデコードが出来る  
+http://web.archive.org/web/20041212110911/http://www.on2.com/software/vp6_vfw_codec.exe  
 VP7 ※ソースなし、VFW、FFMPEGでデコードが出来る  
 http://www.free-codecs.com/download/vp7.htm  
 AVIzlib ※ソースなし、VFW、FFMPEGでエンコードとデコードが出来る  
-https://web.archive.org/web/20060206233046/http://www.geocities.co.jp/Playtown-Denei/2837/LRC.htm  
+https://web.archive.org/web/20060228075216/http://www.geocities.co.jp/Playtown-Denei/2837/LRC.htm  
 AVImszh ※ソースなし、VFW、FFMPEGでデコードが出来る  
-https://web.archive.org/web/20060206233046/http://www.geocities.co.jp/Playtown-Denei/2837/LRC.htm  
+https://web.archive.org/web/20060228075216/http://www.geocities.co.jp/Playtown-Denei/2837/LRC.htm  
 
 MMSプロトコルに対応している音声コーデック一覧  
 AXIS AAC Audio Decoder　※ソースなし、DMO、HE-AACには対応していない  
