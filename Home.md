@@ -156,3 +156,26 @@ ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate n
 video="動画デバイス":audio="音声デバイス"を自分の環境に合わせて設定してください  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
+
+技術的な情報  
+WMPエンジンでMMSプロトコルを使用した配信はDirectShowで再生出来ません  
+WMPエンジンを使わないでDirectShowを直接扱うプレイヤーを作ればMMSプロトコルでDirectShowで再生出来ます  
+WMPエンジンでMMSプロトコルを使用した配信を再生したい場合はDMOかVFWかACMのコーデックが必要です  
+WMPエンジンでMMSプロトコルを使用した配信をVFWで再生するにはICM_DECOMPRESSEX系の命令に対応する必要があります  
+
+MMSプロトコルに対応している動画コーデック一覧  
+AXIS H.264 Video Decoder　※ソースなし、DMO  
+UtVideoDMO ※ソースあり、DMO、VFWはMMSに対応していない、FFMPEGでエンコードとデコードが出来る  
+https://github.com/umezawatakeshi/utvideo  
+VP3 ※ソースあり、VFW、FFMPEGでデコードが出来る  
+http://www.free-codecs.com/download/vp3.htm  
+https://svn.xiph.org/trunk/vp32  
+AVIzlib ※ソースなし、VFW、FFMPEGでエンコードとデコードが出来る  
+https://web.archive.org/web/20060206233046/http://www.geocities.co.jp/Playtown-Denei/2837/LRC.htm  
+
+MMSプロトコルに対応している音声コーデック一覧  
+AXIS AAC Audio Decoder　※ソースなし、DMO、HE-AACには対応していない  
+AAC ACM Codec　※ソースあり、ACM、HE-AACにも対応している  
+http://gral.y0.pl/~fcchandler/AACACM/  
+AC3 ACM Codec　※ソースあり、ACM  
+http://gral.y0.pl/~fcchandler/AC3ACM/  
