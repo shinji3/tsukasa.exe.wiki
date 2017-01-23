@@ -15,6 +15,12 @@ Silverlight(HE-AAC再生不可能)とかVLC(HE-AAC再生可能)とかmpv(HE-AAC�
 AAC ACM Codec（x64（64-bit）版ではなくx86（32-bit）版をインストールして下さい）  
 http://gral.y0.pl/~fcchandler/AACACM/
 
+x264vfwを改造してWMVコンテナのH264の配信を再生出来るデコーダーを作りました※要ビルド  
+https://github.com/shinji3/x264vfw
+
+x265vfwを改造してWMVコンテナのH265の配信を再生出来るデコーダーを作りました※要ビルド  
+https://github.com/shinji3/x265vfw
+
 AndroidはMX Playerで再生することが出来ます  
 https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad  
 
