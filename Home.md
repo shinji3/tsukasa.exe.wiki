@@ -175,7 +175,9 @@ UtVideoDMO ※ソースあり、DMO、VFWはMMSに対応していない、FFMPEG
 https://github.com/umezawatakeshi/utvideo  
 VP3 ※ソースあり、VFW、FFMPEGでデコードが出来る  
 http://www.free-codecs.com/download/vp3.htm  
+https://svn.xiph.org/releases/vp3/  
 https://svn.xiph.org/trunk/vp32  
+https://svn.xiph.org/branches/vp32/vp32/  
 VP6 ※ソースなし、VFW、FFMPEGでデコードが出来る  
 http://web.archive.org/web/20041212110911/http://www.on2.com/software/vp6_vfw_codec.exe  
 VP7 ※ソースなし、VFW、FFMPEGでデコードが出来る  
