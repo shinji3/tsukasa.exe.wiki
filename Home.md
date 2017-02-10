@@ -121,6 +121,8 @@ video="動画デバイス":audio="音声デバイス"を自分の環境に合わ
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 
+H265で配信したい場合は-vtag H265を付けて配信をして下さい
+
 技術的な情報  
 WMPエンジンでMMSプロトコルを使用した配信はDirectShowで再生出来ません  
 WMPエンジンを使わないでDirectShowを直接扱うプレイヤーを作ればMMSプロトコルでDirectShowで再生出来ます  
