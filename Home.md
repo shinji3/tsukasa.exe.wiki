@@ -1,25 +1,19 @@
 WMV(H264+AAC or MP3)配信のやり方  
   
 需要  
-WMV(H264+AAC)配信をWMPで再生できるコーデックを見つけました  
-2ちゃんねるのなんでも実況V板にある【ﾃﾝﾌﾟﾚ】鏡募集、実況ﾃｽﾄ、質問、代行ｽﾚ【必読】のスレにコーデックのURLがあります  
-AXIS H.264 Video Decoder（最新verは5.0.12.0だけどQuick Syncで表示がバグるみたいだから4.0.0.0を推奨）と  
-AAC ACM Codec（AXIS AAC Audio Decoder（最新verは4.0.0.0）と違ってHE-AACが再生可能）です  
-両方ともインストールをすれば、WMPでWMV(H264+AAC)配信が視聴することが出来ます。  
-MP3についてはコーデックをインストールしなくても視聴することが出来ます。  
-ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません。  
+WMV(H264+AAC)配信をWMPで再生できるコーデックを作りました  
+
+WMV-Codec-Pack  
+https://github.com/shinji3/WMV-Codec-Pack/releases
+
+WMV-Codec-Packをインストールをすれば、WMPでWMV(H264+AAC)配信が視聴することが出来ます  
+WMV-Codec-PackはH265にも対応してますがOBSで配信は出来ません。ffmpegで-vtag H265を付けて配信して下さい  
+MP3についてはコーデックをインストールしなくても視聴することが出来ます  
+ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません  
 WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
-コーデックを入れなくてもDirectShowベースのプレイヤー(HE-AAC再生可能。プレイヤーはPCRPlayerとかGesPlayerとか)とか  
-Silverlight(HE-AAC再生不可能)とかVLC(HE-AAC再生可能)とかmpv(HE-AAC再生可能)でも再生することが出来ます  
-
-AAC ACM Codec（x64（64-bit）版ではなくx86（32-bit）版をインストールして下さい）  
-http://gral.y0.pl/~fcchandler/AACACM/
-
-x264vfwを改造してWMVコンテナのH264の配信を再生出来るデコーダーを作りました※要ビルド  
-https://github.com/shinji3/x264vfw
-
-x265vfwを改造してWMVコンテナのH265の配信を再生出来るデコーダーを作りました※要ビルド  
-https://github.com/shinji3/x265vfw
+コーデックを入れなくてもDirectShowベースのプレイヤー(プレイヤーはPCRPlayerとかGesPlayerとか)とか  
+VLCとかmpvでも再生することが出来ます  
+Silverlightでも再生は出来ますがHE-AACを再生出来ないので非推奨です  
 
 AndroidはMX Playerで再生することが出来ます  
 https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad  
@@ -33,7 +27,7 @@ https://itunes.apple.com/jp/app/vlc-for-mobile/id650377962
 ※左のメニューからネットワークストリームを選んで  
 http://をmmsh://かmms://に変えて配信URLを開けば再生出来ます  
 
-コーデックを入れなくてもSilverlightを使えば再生出来ます  
+HE-AACを再生出来ないので非推奨ですがコーデックを入れなくてもSilverlightを使えば再生出来ます  
 下のサイトでSilverlightのプレイヤーでなん実の配信を再生することが出来るサイトです  
 http://shinji3.github.io/  
 
@@ -41,33 +35,10 @@ WMV(H264+AAC)配信をする時は配信URLと一緒にこんな感じの
 URLを貼りつければコーデックを入れてない人でも再生が出来ます  
 http://shinji3.github.io/?url=URLエンコードをした配信URL  
 
-AXIS H.264 Video Decoderのアンインストール方法
-
-コマンドプロンプトを管理者として実行して下のコマンドを実行
-
-64bit OSの場合は  
-regsvr32 /u "C:\Program Files (x86)\Axis Communications\Components\AxH264Dec.dll"  
-del "C:\Program Files (x86)\Axis Communications\Components\AxH264Dec.dll"
-
-32bit OSの場合は  
-regsvr32 /u "C:\Program Files\Axis Communications\Components\AxH264Dec.dll"  
-del "C:\Program Files\Axis Communications\Components\AxH264Dec.dll"
-
-AXIS AAC Audio Decoderのアンインストール方法
-
-コマンドプロンプトを管理者として実行して下のコマンドを実行
-
-64bit OSの場合は  
-regsvr32 /u "C:\Program Files (x86)\Axis Communications\Components\AxAacDec.dll"  
-del "C:\Program Files (x86)\Axis Communications\Components\AxAacDec.dll"
-
-32bit OSの場合は  
-regsvr32 /u "C:\Program Files\Axis Communications\Components\AxAacDec.dll"  
-del "C:\Program Files\Axis Communications\Components\AxAacDec.dll"
-
-コーデックのバージョン情報の確認はWMPのバージョン情報からテクニカル サポート情報をクリックして  
-ビデオ コーデックの欄にあるAXIS H.264 Video Decoderの所にバージョン情報が書いてあります。  
-オーディオ コーデックの欄にあるAAC ACM Codecの所にバージョン情報が書いてあります。  
+コーデックの確認はWMPのバージョン情報からテクニカル サポート情報をクリックして  
+ビデオ コーデックの欄にあるx264vfw - H.264/MPEG-4 AVC codecの所に書いてあります。  
+ビデオ コーデックの欄にあるx265vfw - H.265/MPEG-H codecの所に書いてあります。  
+オーディオ コーデックの欄にあるAAC ACM Codecの所に書いてあります。  
 
 ステップ1  
 必要なものをダウンロードしよう  
@@ -101,24 +72,12 @@ OBSの放送設定の設定は
 サーバー：rtmp://127.0.0.1:1935/live  
 プレイパス/ストリームキー：livestream   
   
-AXIS H.264 Video Decoderの話  
-ビデオのエンコーダーはx264だと最新のデコーダーでも4.0.0.0のデコーダーでも大丈夫です。  
-QuickSyncだと最新のデコーダーだと画面がバグります。デコーダーは4.0.0.0を使いましょう。  
-Nvidia NVENCはハードウェアが無いので未確認です。誰か教えてください。
-  
-AXIS AAC Audio DecoderとSilverlightの話  
+Silverlightの話  
 HE-AACには対応していません。OBS Classicでは気にする必要はありませんが、  
 OBS StudioではiTunesもしくはQuickTimeをインストールしてるときに  
 音声ビットレートが80もしくは64以下だとHE-AACになってWMPで音声を再生出来ません  
 解決方法は音声ビットレートを72もしくは96以上にするとAAC-LCになってWMPで音声を再生出来ます  
 もしくはiTunesとQuickTimeをアンインストールしましょう。そうすれば、どのビットレートでもWMPで音声を再生出来ます  
-
-Silverlightの話  
-例えばIPが127.0.0.1でポートが8080でKagamin2で配信してる場合は  
-こんな感じのURLをSilverlightのプレイヤーに読み込ませれば再生出来ます  
-mms://127.0.0.1:8080/?stream-switch  
-
-/?stream-switchが重要でこれが無いとKagamin2で再生することが出来ない  
 
 ステップ3  
 配信をしよう  
@@ -136,7 +95,6 @@ OBSを起動して配信開始※IM状態が正常になれば成功
 http://localhost:8080/のURLで配信が視聴できます。  
 
 PeerCastの話  
-PeerCast Stationを使ってる場合は最新の安定板か開発版を使わないと配信できません  
 WMV(H264+AAC or MP3)配信の配信はFLVと同時配信も簡単に出来ます  
 
 OBSの放送設定の設定は  
@@ -193,3 +151,10 @@ AAC ACM Codec　※ソースあり、ACM、HE-AACにも対応している
 http://gral.y0.pl/~fcchandler/AACACM/  
 AC3 ACM Codec　※ソースあり、ACM  
 http://gral.y0.pl/~fcchandler/AC3ACM/  
+
+Silverlightの話  
+例えばIPが127.0.0.1でポートが8080でKagamin2で配信してる場合は  
+こんな感じのURLをSilverlightのプレイヤーに読み込ませれば再生出来ます  
+mms://127.0.0.1:8080/?stream-switch  
+
+/?stream-switchが重要でこれが無いとKagamin2で再生することが出来ない  
