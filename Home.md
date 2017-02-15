@@ -48,7 +48,7 @@ https://obsproject.com/
   
 RTMPDumpが含まれていないffmpeg  
 ※下のリンクのffmpegはRTMPDumpが含まれていません  
-※OBSを使わずffmpegだけで配信する場合は他のffmpegでも大丈夫です  
+※OBSを使わずffmpegだけで配信する場合は別のffmpegでも大丈夫です  
 https://sourceforge.net/projects/mplayer-win32/files/FFmpeg/  
   
 tsukasa.exe  
