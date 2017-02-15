@@ -162,6 +162,15 @@ http://gral.y0.pl/~fcchandler/AACACM/
 AC3 ACM Codec　※ソースあり、ACM  
 http://gral.y0.pl/~fcchandler/AC3ACM/  
 
+デフォのWMPに対応してるffmpegのコーデック一覧  
+pcm_u8 ※ロスレス  
+pcm_s16le ※ロスレス  
+pcm_s24le ※ロスレス  
+pcm_s32le ※ロスレス  
+adpcm_ms  
+pcm_mulaw  
+adpcm_ima_wav  
+
 Silverlightの話  
 例えばIPが127.0.0.1でポートが8080でKagamin2で配信してる場合は  
 こんな感じのURLをSilverlightのプレイヤーに読み込ませれば再生出来ます  
