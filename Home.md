@@ -43,7 +43,7 @@ http://shinji3.github.io/?url=URLエンコードをした配信URL
 ステップ1  
 必要なものをダウンロードしよう  
   
-Open Broadcaster Software※略称はOBSです。個人的にはClassicの方がオススメ  
+Open Broadcaster Software※略称はOBSです  
 https://obsproject.com/  
   
 RTMPDumpが含まれていないffmpeg  
