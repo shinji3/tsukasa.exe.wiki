@@ -170,7 +170,10 @@ pcm_s32le ※ロスレス
 adpcm_ms  
 pcm_mulaw  
 adpcm_ima_wav  
-gsm_ms ※ -ac 1 -ar 8000 -b:a 13000 が必須
+gsm_ms ※ -ac 1 -ar 8000 -b:a 13000 が必須  
+wmav1  
+wmav2  
+mp3
 
 Silverlightの話  
 例えばIPが127.0.0.1でポートが8080でKagamin2で配信してる場合は  
