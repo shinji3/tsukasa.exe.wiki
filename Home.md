@@ -46,7 +46,9 @@ http://shinji3.github.io/?url=URLエンコードをした配信URL
 Open Broadcaster Software※略称はOBSです。個人的にはClassicの方がオススメ  
 https://obsproject.com/  
   
-RTMPDumpが含まれていないffmpeg※下のリンクのffmpegはRTMPDumpが含まれていません  
+RTMPDumpが含まれていないffmpeg  
+※下のリンクのffmpegはRTMPDumpが含まれていません  
+※OBSを使わずffmpegだけで配信する場合は他のffmpegでも大丈夫です  
 https://sourceforge.net/projects/mplayer-win32/files/FFmpeg/  
   
 tsukasa.exe  
