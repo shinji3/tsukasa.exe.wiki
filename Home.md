@@ -163,6 +163,7 @@ AC3 ACM Codec　※ソースあり、ACM
 http://gral.y0.pl/~fcchandler/AC3ACM/  
 
 デフォのWMPに対応してるffmpegのコーデック一覧  
+rawvideo ※ロスレス  
 cinepak  
 msvideo1  
 msmpeg4v2  
