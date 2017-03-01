@@ -7,7 +7,7 @@ WMV-Codec-Pack
 https://github.com/shinji3/WMV-Codec-Pack/releases
 
 WMV-Codec-Packをインストールをすれば、WMPでWMV(H265 or H264+AAC or MP3)配信が視聴することが出来ます  
-WMV-Codec-PackはH265にも対応してますがOBSで配信は出来ません。ffmpegで-vtag HEVCを付けて配信して下さい  
+WMV-Codec-PackはH265にも対応してますがOBSで配信は出来ません。ffmpegで-vtag HEVC -flags +loop-global_headerを付けて配信して下さい  
 MP3についてはコーデックをインストールしなくても視聴することが出来ます  
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません  
 WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
