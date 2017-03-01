@@ -118,7 +118,7 @@ ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f
 OBSを使わないffmpegとKagamin2を使ったH264配信方法※上級者向け  
 ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -vtag H264 -flags +loop-global_header -preset veryfast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
 
--vtag H264と-flags +loop-global_headerが無いとPCRPlayer(※OS標準のコーデック)とSilverlightで再生できません  
+-vtag H264 -flags +loop-global_headerが無いとPCRPlayer(※OS標準のコーデック)とSilverlightで再生できません  
 video="動画デバイス":audio="音声デバイス"を自分の環境に合わせて設定してください  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
