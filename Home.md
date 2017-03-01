@@ -116,18 +116,17 @@ ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f
 でFLV配信の設定をしてステップ3の配信のやり方で配信できます  
 
 OBSを使わないffmpegとKagamin2を使ったH264配信方法※上級者向け  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -vtag H264 -x264-params repeat-headers=1 -preset veryfast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -vtag H264 -flags +loop-global_header -preset veryfast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
 
--vtag H264と-x264-params repeat-headers=1が無いとPCRPlayer(※OS標準のコーデック)とSilverlightで再生できません  
+-vtag H264と-flags +loop-global_headerが無いとPCRPlayer(※OS標準のコーデック)とSilverlightで再生できません  
 video="動画デバイス":audio="音声デバイス"を自分の環境に合わせて設定してください  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 
 OBSを使わないffmpegとKagamin2を使ったH265配信方法※上級者向け  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -vtag HEVC -x265-params repeat-headers=1 -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -vtag HEVC -flags +loop-global_header -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080
 
-H265で配信したい場合は-vtag HEVCを付けて配信をして下さい  
--x265-params repeat-headers=1はx264に合わせるために一応付けてますが無くても再生出来ます  
+H265で配信したい場合は-vtag HEVC -flags +loop-global_headerを付けて配信をして下さい  
 PCRPlayer(※OS標準のコーデック)でH265を再生できるか試して見ましたが出来ませんでした  
 ですが、-vtag HEVCを指定しているとLAVFiltersをインストールしていれば再生出来ます
 
