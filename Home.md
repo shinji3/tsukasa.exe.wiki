@@ -1,13 +1,13 @@
-WMV(H265 or H264+AAC or MP3)配信のやり方  
+WMV(HEVC or H264+AAC or MP3)配信のやり方  
   
 需要  
-WMV(H265 or H264+AAC or MP3)配信をWMPで再生できるコーデックを作りました  
+WMV(HEVC or H264+AAC or MP3)配信をWMPで再生できるコーデックを作りました  
 
 WMV-Codec-Pack  
 https://github.com/shinji3/WMV-Codec-Pack/releases
 
-WMV-Codec-Packをインストールをすれば、WMPでWMV(H265 or H264+AAC or MP3)配信が視聴することが出来ます  
-WMV-Codec-PackはH265にも対応してますがOBSで配信は出来ません。ffmpegで-vtag HEVC -flags +loop-global_headerを付けて配信して下さい  
+WMV-Codec-Packをインストールをすれば、WMPでWMV(HEVC or H264+AAC or MP3)配信が視聴することが出来ます  
+WMV-Codec-PackはHEVCにも対応してますがOBSで配信は出来ません。ffmpegで-vtag HEVC -flags +loop-global_headerを付けて配信して下さい  
 MP3についてはコーデックをインストールしなくても視聴することが出来ます  
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません  
 WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
@@ -123,11 +123,11 @@ video="動画デバイス":audio="音声デバイス"を自分の環境に合わ
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 
-OBSを使わないffmpegとKagamin2を使ったH265配信方法※上級者向け  
+OBSを使わないffmpegとKagamin2を使ったHEVC配信方法※上級者向け  
 ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -vtag HEVC -flags +loop-global_header -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080
 
-H265で配信したい場合は-vtag HEVC -flags +loop-global_headerを付けて配信をして下さい  
-PCRPlayer(※OS標準のコーデック)でH265を再生できるか試して見ましたが出来ませんでした  
+HEVCで配信したい場合は-vtag HEVC -flags +loop-global_headerを付けて配信をして下さい  
+PCRPlayer(※OS標準のコーデック)でHEVCを再生できるか試して見ましたが出来ませんでした  
 ですが、-vtag HEVCを指定しているとLAVFiltersをインストールしていれば再生出来ます
 
 技術的な情報  
