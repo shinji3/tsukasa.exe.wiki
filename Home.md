@@ -118,6 +118,10 @@ ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f
 OBSを使わないffmpegとKagamin2を使った配信をするなら下のページのffmpegがオススメ  
 https://ffmpeg.zeranoe.com/builds/  
 
+※動画デバイスと音声デバイスは自分にあったものを入力して下さい  
+ffmpegで使えるデバイスの一覧を出力させるコマンドです  
+ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt  
+
 OBSを使わないffmpegとKagamin2を使ったH264配信方法※上級者向け  
 ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -vtag H264 -flags +loop-global_header -preset veryfast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
 
