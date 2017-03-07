@@ -118,7 +118,7 @@ ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f
 OBSを使わないffmpegとKagamin2を使った配信をするなら下のページのffmpegがオススメ  
 https://ffmpeg.zeranoe.com/builds/  
 
-※動画デバイスと音声デバイスは自分にあったものを入力して下さい  
+※video="動画デバイス":audio="音声デバイス"は自分にあったものを入力して下さい  
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt  
 
@@ -126,7 +126,6 @@ OBSを使わないffmpegとKagamin2を使ったH264配信方法※上級者向�
 ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -vtag H264 -flags +loop-global_header -preset veryfast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
 
 -vtag H264 -flags +loop-global_headerが無いとPCRPlayer(※OS標準のコーデック)とSilverlightで再生できません  
-video="動画デバイス":audio="音声デバイス"を自分の環境に合わせて設定してください  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 ハードウェアエンコードしたい場合はlibx264の代わりにh264_nvencかh264_qsvをお使いください。  
