@@ -19,7 +19,7 @@ AndroidはMX Playerで再生することが出来ます
 https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad  
 
 ※右上のメニューからネットワークストリームを選んで  
-http://をmmsh://に変えて配信URLを開けば再生出来ます  
+http:// をmmsh:// に変えて配信URLを開けば再生出来ます  
 
 iOSはVLC for Mobileで再生することが出来ます  
 https://itunes.apple.com/jp/app/vlc-for-mobile/id650377962  
