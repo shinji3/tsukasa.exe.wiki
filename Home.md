@@ -94,7 +94,7 @@ tsukasa.batを実行する
 OBSを起動して配信開始※IM状態が正常になれば成功  
   
 その4  
-http://localhost:8080/のURLで配信が視聴できます。  
+http://localhost:8080/ のURLで配信が視聴できます。  
 
 VLCとかSilverlightなどのプレイヤーでカクつく問題  
 プレイヤーよってはBフレームを使うとカクつくことがあります  
