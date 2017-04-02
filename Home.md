@@ -114,6 +114,10 @@ OBS Classicの対処法は「設定」の「エンコード」の所で「エン
 「エンコーダー」が「Quick Sync」の時は「設定」の「詳細設定」にある「カスタム Quick Sync エンコーダー設定」にチェックして「bframes=0」を指定して下さい  
 「エンコーダー」が「NVENC」の時は「設定」の「エンコード」にある「CBRを有効にする」にチェックして下さい  
 
+ffmpegの対処法は「-c:v」によって違った設定をします  
+「-c:v」が「libx265」の時は「-x265-params bframes=0」を指定して下さい  
+「-c:v」が「libx264」の時は「-x264-params bframes=0」を指定して下さい  
+
 PeerCastの話  
 WMV(H264+AAC or MP3)配信の配信はFLVと同時配信も簡単に出来ます  
 
