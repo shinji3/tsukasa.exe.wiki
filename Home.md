@@ -1,14 +1,14 @@
-WMV(HEVC or H264+AAC or MP3)配信のやり方  
+WMV(HEVC or H264 or MPEG4+AAC or MP3)配信のやり方  
   
 需要  
-WMV(HEVC or H264+AAC or MP3)配信をWMPで再生できるコーデックを作りました  
+WMV(HEVC or H264 or MPEG4+AAC or MP3)配信をWMPで再生できるコーデックを作りました  
 
 WMV-Codec-Pack  
 https://github.com/shinji3/WMV-Codec-Pack/releases
 
-WMV-Codec-Packをインストールをすれば、WMPでWMV(HEVC or H264+AAC or MP3)配信が視聴することが出来ます  
+WMV-Codec-Packをインストールをすれば、WMPでWMV(HEVC or H264 or MPEG4+AAC or MP3)配信が視聴することが出来ます  
 WMV-Codec-PackはHEVCにも対応してますがOBSで配信は出来ません。ffmpegで-vtag HEVC -flags +loop-global_headerを付けて配信して下さい  
-MP3についてはコーデックをインストールしなくても視聴することが出来ます  
+MPEG4とMP3についてはコーデックをインストールしなくても視聴することが出来ます  
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません  
 WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
 コーデックを入れなくてもDirectShowベースのプレイヤー(プレイヤーはPCRPlayerとかGesPlayerとか)とか  
@@ -157,6 +157,13 @@ HEVCで配信したい場合は-vtag HEVC -flags +loop-global_headerを付けて
 PCRPlayer(※OS標準のコーデック)でHEVCを再生できるか試して見ましたが出来ませんでした  
 ですが、-vtag HEVCを指定しているとLAVFiltersをインストールしていれば再生出来ます  
 ハードウェアエンコードしたい場合はlibx265の代わりにhevc_nvencかhevc_qsvをお使いください。  
+
+OBSを使わないffmpegとKagamin2を使ったMPEG4配信方法※上級者向け  
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -g 300 -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libmp3lame -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080
+
+MPEG4で配信したい場合は-vtag M4S2 -flags +global_headerを付けて配信をして下さい  
+-me_range 128を付けると画質が下がる代わりにWMP11(VistaとXP)でも再生できるようになりますが
+OSのサポート終了してるので無くても問題はありません
 
 技術的な情報  
 WMPエンジンでMMSプロトコルを使用した配信はDirectShowで再生出来ません  
