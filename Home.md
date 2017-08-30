@@ -246,5 +246,5 @@ MP3    0x0055
 https://github.com/FFmpeg/FFmpeg/blob/master/libavformat/riff.c  
 https://msdn.microsoft.com/ja-jp/library/windows/desktop/aa370819(v=vs.85).aspx  
 https://msdn.microsoft.com/ja-jp/library/windows/desktop/aa372553(v=vs.85).aspx  
-C:\Program Files (x86)\Windows Kits\10\Include\\*\um\mfapi.h  
-C:\Program Files (x86)\Windows Kits\10\Include\\*\shared\mmreg.h  
+C:\Program Files (x86)\Windows Kits\10\Include\version\um\mfapi.h  
+C:\Program Files (x86)\Windows Kits\10\Include\version\shared\mmreg.h  
