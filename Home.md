@@ -225,3 +225,26 @@ Silverlightの話
 mms://127.0.0.1:8080/?stream-switch  
 
 /?stream-switchが重要でこれが無いとKagamin2で再生することが出来ない  
+
+WMVのコーデックID  
+
+動画  
+AV1   'AV01'  
+VP9   'VP90'  
+VP8   'VP80'  
+HEVC  'HEVC'  
+H264  'H264'  
+mpeg4 'M4S2'  
+
+音声  
+OPUS   0x704F  
+VORBIS 0x566F  
+AAC    0x00FF  
+MP3    0x0055  
+
+参考  
+https://github.com/FFmpeg/FFmpeg/blob/master/libavformat/riff.c  
+https://msdn.microsoft.com/ja-jp/library/windows/desktop/aa370819(v=vs.85).aspx  
+https://msdn.microsoft.com/ja-jp/library/windows/desktop/aa372553(v=vs.85).aspx  
+C:\Program Files (x86)\Windows Kits\10\Include\*\um\mfapi.h  
+C:\Program Files (x86)\Windows Kits\10\Include\*\shared\mmreg.h  
