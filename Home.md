@@ -171,6 +171,7 @@ WMPエンジンでMMSプロトコルを使用した配信はDirectShowで再生�
 WMPエンジンを使わないでDirectShowを直接扱うプレイヤーを作ればMMSプロトコルでDirectShowで再生出来ます  
 WMPエンジンでMMSプロトコルを使用した配信を再生したい場合はDMOかVFWかACMのコーデックが必要です  
 WMPエンジンでMMSプロトコルを使用した配信をVFWで再生するにはICM_DECOMPRESSEX系の命令に対応する必要があります  
+コーデックを作る場合、動画は BITMAPINFOHEADER 音声は WAVEFORMATEX を使って処理します  
 
 MMSプロトコルに対応している動画コーデック一覧  
 AXIS H.264 Video Decoder　※ソースなし、DMO  
