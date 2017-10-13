@@ -15,11 +15,11 @@ WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます
 VLCとかmpvでも再生することが出来ます  
 Silverlightでも再生は出来ますがHE-AACを再生出来ないので非推奨です  
 
-AndroidはMX Playerで再生することが出来ます  
-https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad  
+Androidはmpvで再生することが出来ます  
+https://play.google.com/store/apps/details?id=is.xyz.mpv  
 
-※右上のメニューからネットワークストリームを選んで  
-http:// をmmsh:// に変えて配信URLを開けば再生出来ます  
+※右上のメニューからOpen URLを選んで  
+http:// をmmsh:// かmms:// に変えて配信URLを開けば再生出来ます  
 
 iOSはVLC for Mobileで再生することが出来ます  
 https://itunes.apple.com/jp/app/vlc-for-mobile/id650377962  
