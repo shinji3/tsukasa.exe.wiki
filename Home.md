@@ -15,7 +15,7 @@ WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます
 VLCとかmpvでも再生することが出来ます  
 Silverlightでも再生は出来ますがHE-AACを再生出来ないので非推奨です  
 
-Androidはmpvで再生することが出来ます※ハードウェアデコードだとカクつくこともあるみたいです  
+Androidはmpvで再生することが出来ます※ハードウェアデコードだと再生がおかしくなることもある  
 https://play.google.com/store/apps/details?id=is.xyz.mpv  
 
 ※右上のメニューからOpen URLを選んで  
