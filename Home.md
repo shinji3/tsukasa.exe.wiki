@@ -49,7 +49,7 @@ https://obsproject.com/
 RTMPDumpが含まれていないffmpeg  
 ※下のリンクのffmpegはRTMPDumpが含まれていません  
 ※OBSを使わずffmpegだけで配信する場合は別のffmpegでも大丈夫です  
-https://sourceforge.net/projects/mplayer-win32/files/FFmpeg/  
+https://ffmpeg.zeranoe.com/builds/  
   
 tsukasa.exe  
 https://github.com/shinji3/tsukasa.exe/releases  
@@ -134,9 +134,6 @@ ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f
 あとはPeerCast StationでソースはRTMP Source  
 ストリームURLはrtmp://localhost/live/livestream  
 でFLV配信の設定をしてステップ3の配信のやり方で配信できます  
-
-OBSを使わないffmpegとKagamin2を使った配信をするなら下のページのffmpegがオススメ  
-https://ffmpeg.zeranoe.com/builds/  
 
 ※video="動画デバイス":audio="音声デバイス"は自分にあったものを入力して下さい  
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
