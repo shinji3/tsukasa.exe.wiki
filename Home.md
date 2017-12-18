@@ -62,8 +62,6 @@ http://kgm.fam.cx/index.php?%B6%C0%C3%D6%A4%AD%BE%ECv2
   
 tsukasa.exeの圧縮ファイルを解凍する  
 ffmpegの圧縮ファイルを解凍してtsukasa.exeと同じフォルダにffmpeg.exeを置く  
-※7zの圧縮ファイルは7-Zipで解凍できます  
-https://sevenzip.osdn.jp/
   
 Kagamin2の圧縮ファイルを解凍する  
 Kagamin2の設定で「Push配信有効」にチェックを入れる  
