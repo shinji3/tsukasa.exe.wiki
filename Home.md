@@ -74,10 +74,10 @@ OBSの放送設定の設定は
   
 Silverlightの話  
 HE-AACには対応していません。OBS Classicでは気にする必要はありませんが、  
-OBS StudioではiTunesもしくはQuickTimeをインストールしてるときに  
+OBS StudioではiTunesをインストールしてるときに  
 音声ビットレートが80もしくは64以下だとHE-AACになってSilverlightで音声を再生出来ません  
 解決方法は音声ビットレートを72もしくは96以上にするとAAC-LCになってSilverlightで音声を再生出来ます  
-もしくはiTunesとQuickTimeをアンインストールしましょう。そうすれば、どのビットレートでもSilverlightで音声を再生出来ます  
+もしくはiTunesをアンインストールしましょう。そうすれば、どのビットレートでもSilverlightで音声を再生出来ます  
 
 ステップ3  
 配信をしよう  
