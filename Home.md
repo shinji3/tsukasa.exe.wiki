@@ -22,7 +22,7 @@ https://play.google.com/store/apps/details?id=org.videolan.vlc
 http:// をmmsh:// かmms:// に変えて配信URLを開けば再生出来ます  
 
 iOSはVLC for Mobileで再生することが出来ます  
-https://itunes.apple.com/app/vlc-for-mobile/id650377962  
+https://itunes.apple.com/jp/app/vlc-for-mobile/id650377962  
 
 ※左のメニューからネットワークストリームを選んで  
 http:// をmmsh:// かmms:// に変えて配信URLを開けば再生出来ます  
