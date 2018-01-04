@@ -244,3 +244,7 @@ https://msdn.microsoft.com/ja-jp/library/windows/desktop/aa370819(v=vs.85).aspx
 https://msdn.microsoft.com/ja-jp/library/windows/desktop/aa372553(v=vs.85).aspx  
 C:\Program Files (x86)\Windows Kits\10\Include\version\um\mfapi.h  
 C:\Program Files (x86)\Windows Kits\10\Include\version\shared\mmreg.h  
+
+他に開発の役に立ちそうな資料  
+http://www.ernzo.com/blogs/mpeg4-dmo  
+https://bitbucket.org/kazssym/mp2enc/src/500773ed81c94340493bd0515c5d2ff06aa8bab5/mp2dmoeATL/  
