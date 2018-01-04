@@ -247,4 +247,4 @@ C:\Program Files (x86)\Windows Kits\10\Include\version\shared\mmreg.h
 
 他に開発の役に立ちそうな資料  
 http://www.ernzo.com/blogs/mpeg4-dmo  
-https://bitbucket.org/kazssym/mp2enc/src/500773ed81c94340493bd0515c5d2ff06aa8bab5/mp2dmoeATL/  
+https://bitbucket.org/kazssym/mp2enc/  
