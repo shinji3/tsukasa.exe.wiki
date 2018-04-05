@@ -112,7 +112,7 @@ HEVC+AACの配信方法
 ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -vtag HEVC -flags -global_header -x265-params bframes=0 -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080
 
 -vtag HEVC -flags -global_headerが無いとWMPで再生できません  
--x265-params bframes=0が無いとhttptとhttpuで再生した時にカクつきます  
+libx265の場合は-x265-params bframes=0が無いとhttptとhttpuで再生した時にカクつきます  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 ハードウェアエンコードしたい場合はlibx265の代わりにhevc_amfかhevc_nvencかhevc_qsvをお使いください。  
