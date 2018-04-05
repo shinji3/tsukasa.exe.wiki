@@ -1,19 +1,24 @@
-WMV(HEVC or H264 or MPEG4+AAC or MP3)配信のやり方  
-  
+WMV(H264+AAC or MP3)配信のやり方  
+
 需要  
-WMV(HEVC or H264 or MPEG4+AAC or MP3)配信をWMPで再生できるコーデックを作りました  
+WMV(H264+AAC or MP3)配信をWMPで再生する方法を見つけました  
 
-WMV-Codec-Pack  
-https://github.com/shinji3/WMV-Codec-Pack/releases
+Kagamin2がhttptとhttpuに対応してる場合  
+配信URLのhttp://をhttpt://かhttpu://に変えてWMPで開くと再生が出来ます  
 
-WMV-Codec-Packをインストールをすれば、WMPでWMV(HEVC or H264 or MPEG4+AAC or MP3)配信が視聴することが出来ます  
-WMV-Codec-PackはHEVCにも対応してますがOBSで配信は出来ません。ffmpegで-vtag HEVC -flags -global_headerを付けて配信して下さい  
-MPEG4とMP3についてはコーデックをインストールしなくても視聴することが出来ます  
+Kagamin2がhttptとhttpuに対応してない場合  
+LAVFiltersをインストールして配信URLのhttp://をmmsh://に変えてWMPで開くと再生が出来ます  
+
+LAVFilters
+https://github.com/Nevcairiel/LAVFilters/releases  
+
+もしくはWMV-Codec-Packをインストールして配信URLをWMPで開くと再生が出来ます  
+
+WMV-Codec-Pack
+https://github.com/shinji3/WMV-Codec-Pack/releases  
+
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません  
-WMP以外だとpcwmpとかPeerstPlayerでも再生することが出来ます  
-コーデックを入れなくてもDirectShowベースのプレイヤー(プレイヤーはPCRPlayerとかGesPlayerとか)とか  
-VLCとかmpvでも再生することが出来ます  
-Silverlightでも再生は出来ますがHE-AACを再生出来ないので非推奨です  
+WMP以外だとpcwmpとかPeerstPlayerとかPCRPlayerとかVLCとかmpvでも再生することが出来ます  
 
 AndroidはVLC for Androidで再生することが出来ます  
 https://play.google.com/store/apps/details?id=org.videolan.vlc  
@@ -27,139 +32,98 @@ https://itunes.apple.com/jp/app/vlc-for-mobile/id650377962
 ※左のメニューからネットワークストリームを選んで  
 http:// をmmsh:// かmms:// に変えて配信URLを開けば再生出来ます  
 
-HE-AACを再生出来ないので非推奨ですがコーデックを入れなくてもSilverlightを使えば再生出来ます  
-下のサイトでSilverlightのプレイヤーでなん実の配信を再生することが出来るサイトです  
-http://shinji3.github.io/  
-
-WMV(H264+AAC)配信をする時は配信URLと一緒にこんな感じの  
-URLを貼りつければコーデックを入れてない人でも再生が出来ます  
-http://shinji3.github.io/?url=URLエンコードをした配信URL  
-
-コーデックの確認はWMPのバージョン情報からテクニカル サポート情報をクリックして  
-ビデオ コーデックの欄にあるx264vfw - H.264/MPEG-4 AVC codecの所に書いてあります。  
-ビデオ コーデックの欄にあるx265vfw - H.265/MPEG-H codecの所に書いてあります。  
-オーディオ コーデックの欄にあるAAC ACM Codecの所に書いてあります。  
-
 ステップ1  
 必要なものをダウンロードしよう  
-  
+
 Open Broadcaster Software※略称はOBSです  
 https://obsproject.com/  
-  
-RTMPDumpが含まれていないffmpeg  
-※下のリンクのffmpegはRTMPDumpが含まれていません  
-※OBSを使わずffmpegだけで配信する場合は別のffmpegでも大丈夫です  
+
+librtmp(RTMPDump)が含まれていないffmpeg  
 https://ffmpeg.zeranoe.com/builds/  
-  
+
 tsukasa.exe  
 https://github.com/shinji3/tsukasa.exe/releases  
-  
-Kagamin2 v2.1.15  
-http://kgm.fam.cx/index.php?%B6%C0%C3%D6%A4%AD%BE%ECv2  
-  
+
+httptとhttpuに対応したKagamin2  
+https://github.com/shinji3/kagamin2/releases  
+
 ステップ2  
 初期設定をしよう  
-  
+
 tsukasa.exeの圧縮ファイルを解凍する  
 ffmpegの圧縮ファイルを解凍してtsukasa.exeと同じフォルダにffmpeg.exeを置く  
-  
+
 Kagamin2の圧縮ファイルを解凍する  
 Kagamin2の設定で「Push配信有効」にチェックを入れる  
-Kagamin2の設定で「使用ポートの登録」を8888から8080に変える
+Kagamin2の設定で「使用ポートの登録」を8080にする  
 
 OBSをインストールする  
 OBSの放送設定の設定は  
 サーバー：rtmp://127.0.0.1:1935/live  
 プレイパス/ストリームキー：livestream   
-  
-Silverlightの話  
-HE-AACには対応していません。OBS Classicでは気にする必要はありませんが、  
-OBS StudioではiTunesをインストールしてるときに  
-音声ビットレートが80もしくは64以下だとHE-AACになってSilverlightで音声を再生出来ません  
-解決方法は音声ビットレートを72もしくは96以上にするとAAC-LCになってSilverlightで音声を再生出来ます  
-もしくはiTunesをアンインストールしましょう。そうすれば、どのビットレートでもSilverlightで音声を再生出来ます  
 
 ステップ3  
 配信をしよう  
 
 その1  
-Kagamin2を起動してURLを入れるテキストボックスを空欄にして接続ボタンを押す※IM状態がPUSH配信待機中になれば成功  
+Kagamin2を起動してURLを入れるテキストボックスを空欄にして接続ボタンを押す※IM状態が待機中になれば成功  
 
 その2  
 tsukasa.batを実行する
-  
+
 その3  
 OBSを起動して配信開始※IM状態が正常になれば成功  
-  
+
 その4  
-http://localhost:8080/ のURLで配信が視聴できます。  
+http://localhost:8080/ のURLで配信が再生できます。  
 
-Silverlightなどのプレイヤーでカクつく問題  
-WMV-Codec-Packを入れたWMPと最新のVLCだとカクつくことはありませんが  
-プレイヤーよってはBフレームを使うとカクつくことがあります  
-これはプレイヤーのバグなのですが  
-SilverlightはMSに見捨てられている感じなのでバグ報告しても直らないと思います  
-対処法としてはBフレームを無効にすれば解決しますがその分画質が悪くなります  
+古いVLCプレイヤーでカクつく問題  
+最新のVLCはカクつくことはありませんが古いVLCだとBフレームを使うとカクつくことがあります  
+カクつきを指摘する人がいたら最新のVLCへの乗り換えを勧めましょう  
 
-OBS Studioの対処法は「設定」の「出力」の所で設定をします  
-「エンコーダ」が「x264」で「出力モード」が「基本」の時は「高度なエンコーダの設定を有効にする」にチェックして「エンコーダのカスタム設定」で「bframes=0」を指定して下さい  
-「エンコーダ」が「x264」で「出力モード」が「詳細」の時は「x264オプション」で「bframes=0」を指定して下さい  
-「エンコーダ」が「Quick Sync」の時は「出力モード」を「詳細」にして「プロファイル」で「baseline」を指定して下さい  
-「エンコーダ」が「NVENC」の時は「出力モード」を「詳細」にして「B-フレーム」で「0」を指定して下さい  
-
-OBS Classicの対処法は「設定」の「エンコード」の所で「エンコーダー」によって違った設定をします  
-「エンコーダー」が「x264」の時は「設定」の「詳細設定」にある「x264の詳細設定」にチェックして「bframes=0」を指定して下さい  
-「エンコーダー」が「Quick Sync」の時は「設定」の「詳細設定」にある「カスタム Quick Sync エンコーダー設定」にチェックして「bframes=0」を指定して下さい  
-「エンコーダー」が「NVENC」の時は「設定」の「エンコード」にある「CBRを有効にする」にチェックして下さい  
-
-OBSを使わずffmpegで配信してる時の対処法は「-bf 0」をコマンドに追加するだけです  
-
-PeerCastの話  
-WMV(H264+AAC or MP3)配信の配信はFLVと同時配信も簡単に出来ます  
-
-OBSの放送設定の設定は  
-サーバー：rtmp://127.0.0.1:1936/live  
-プレイパス/ストリームキー：livestream   
-
-にして
-
-tsukasa.batをメモ帳で開いて  
-ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1935/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080/  
-こうなってるのを  
-ffmpeg -f live_flv -listen 1 -i rtmp://127.0.0.1:1936/live/livestream -c copy -f flv rtmp://localhost/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080/  
-こうして下さい
-
-あとはPeerCast StationでソースはRTMP Source  
-ストリームURLはrtmp://localhost/live/livestream  
-でFLV配信の設定をしてステップ3の配信のやり方で配信できます  
+OBSを使わないffmpegとKagamin2を使った配信方法※上級者向け  
 
 ※video="動画デバイス":audio="音声デバイス"は自分にあったものを入力して下さい  
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt  
 
-OBSを使わないffmpegとKagamin2を使ったH264配信方法※上級者向け  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -vtag H264 -flags -global_header -preset veryfast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
+H264+AACの配信方法  
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -vtag H264 -flags -global_header -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
 
--vtag H264 -flags -global_headerが無いとPCRPlayer(※OS標準のコーデック)とSilverlightで再生できません  
+-vtag H264 -flags -global_headerが無いとWMPで再生できません  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
-ハードウェアエンコードしたい場合はlibx264の代わりにh264_nvencかh264_qsvをお使いください。  
+ハードウェアエンコードしたい場合はlibx264の代わりにh264_amfかh264_nvencかh264_qsvをお使いください。  
 
-OBSを使わないffmpegとKagamin2を使ったHEVC配信方法※上級者向け  
+H264+AAC以外の配信方法  
+
+Windows10だとhttptとhttpuはH264とAAC以外にもHEVCとVP9とVP8に対応しています  
+ただしHEVCの場合は下のURLのコーデックをインストールする必要があります  
+https://www.microsoft.com/ja-jp/store/p/hevc-video-extension/9n4wgh0z6vhq
+
+Windows10未満でもLAVFiltersをインストールしてmmshで開けばHEVCとVP9とVP8に対応できます  
+
+HEVC+AACの配信方法  
 ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -vtag HEVC -flags -global_header -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080
 
-HEVCで配信したい場合は-vtag HEVC -flags -global_headerを付けて配信をして下さい  
-PCRPlayer(※OS標準のコーデック)でHEVCを再生できるか試して見ましたが出来ませんでした  
-ですが、-vtag HEVCを指定しているとLAVFiltersをインストールしていれば再生出来ます  
-ハードウェアエンコードしたい場合はlibx265の代わりにhevc_nvencかhevc_qsvをお使いください。  
+-vtag HEVC -flags -global_headerが無いとWMPで再生できません  
+-b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
+-b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
+ハードウェアエンコードしたい場合はlibx265の代わりにhevc_amfかhevc_nvencかhevc_qsvをお使いください。  
 
-OBSを使わないffmpegとKagamin2を使ったMPEG4配信方法※上級者向け  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -g 300 -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libmp3lame -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080
+VP8+AACの配信方法  
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx -vtag VP80 -flags +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
 
-MPEG4で配信したい場合は-vtag M4S2 -flags +global_headerを付けて配信をして下さい  
-MPEG4とMP3の組み合わせならコーデックが無くてもWMP12で再生することが出来ます  
--me_range 128を付けると画質が下がる代わりにWMP11(VistaとXP)でも再生できるようになりますがOSのサポート終了してるので無くても問題はありません  
--g 300はキーフレームの間隔です。30fpsだと10秒に一回キーフレームになるという計算です。fpsに合わせて-gを設定して下さい  
+-vtag VP80 -flags +global_headerは念のために付けてください  
+-b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
+-b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
+
+VP9+AACの配信方法  
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx-vp9 -vtag VP90 -flags +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080  
+
+-vtag VP90 -flags +global_headerは念のために付けてください  
+-b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
+-b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 
 技術的な情報  
 WMPでMMSプロトコルを使用した配信はURLをhttpt://かhttpu://にすればMediaFoundationで再生出来ます  
@@ -214,14 +178,7 @@ adpcm_ima_wav
 gsm_ms ※ -ac 1 -ar 8000 -b:a 13000 が必須  
 wmav1  
 wmav2  
-mp3
-
-Silverlightの話  
-例えばIPが127.0.0.1でポートが8080でKagamin2で配信してる場合は  
-こんな感じのURLをSilverlightのプレイヤーに読み込ませれば再生出来ます  
-mms://127.0.0.1:8080/?stream-switch  
-
-/?stream-switchが重要でこれが無いとKagamin2で再生することが出来ない  
+mp3  
 
 WMVのコーデックID  
 
