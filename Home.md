@@ -162,10 +162,11 @@ MPEG4とMP3の組み合わせならコーデックが無くてもWMP12で再生�
 -g 300はキーフレームの間隔です。30fpsだと10秒に一回キーフレームになるという計算です。fpsに合わせて-gを設定して下さい  
 
 技術的な情報  
-WMPエンジンでMMSプロトコルを使用した配信はDirectShowで再生出来ません  
-WMPエンジンを使わないでDirectShowを直接扱うプレイヤーを作ればMMSプロトコルでDirectShowで再生出来ます  
-WMPエンジンでMMSプロトコルを使用した配信を再生したい場合はDMOかVFWかACMのコーデックが必要です  
-WMPエンジンでMMSプロトコルを使用した配信をVFWで再生するにはICM_DECOMPRESSEX系の命令に対応する必要があります  
+WMPでMMSプロトコルを使用した配信はURLをhttpt://かhttpu://にすればMediaFoundationで再生出来ます  
+WMPでMMSプロトコルを使用した配信はLAVFiltersをインストールしてURLをmmsh://にすればDirectShowで再生出来ます
+WMPを使わないでDirectShowを直接扱うプレイヤーを作ればMMSプロトコルでDirectShowで再生出来ます  
+WMPでMMSプロトコルを使用した配信を再生したい場合はDMOかVFWかACMのコーデックが必要です  
+WMPでMMSプロトコルを使用した配信をVFWで再生するにはICM_DECOMPRESSEX系の命令に対応する必要があります  
 コーデックを作る場合、動画は BITMAPINFOHEADER 音声は WAVEFORMATEX を使って処理します  
 
 MMSプロトコルに対応している動画コーデック一覧  
