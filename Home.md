@@ -97,11 +97,16 @@ ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate n
 
 H264+AAC以外の配信方法  
 
-Windows10だとhttptとhttpuはH264とAAC以外にもHEVCとVP9とVP8に対応しています  
+Windows10だとhttptとhttpuはH264とAAC以外にもHEVCとVP9とVP8を再生出来ます  
 ただしHEVCの場合は下のURLのコーデックをインストールする必要があります  
 https://www.microsoft.com/ja-jp/store/p/hevc-video-extension/9n4wgh0z6vhq
 
-Windows10未満でもLAVFiltersをインストールしてmmshで開けばHEVCとVP9とVP8に対応できます  
+Windows10未満でもWMPとかpcwmpとかPeerstPlayerならLAVFiltersをインストールしてmmshで開けばHEVCとVP9とVP8を再生出来ます  
+PCRPlayerならLAVFiltersをインストールすればHEVCとVP9とVP8を再生出来ます  
+VLCならHEVCとVP9とVP8を再生出来ます  
+mpvはHEVCとVP9とVP8を再生出来ません  
+
+もしくはWMV-Codec-PackをインストールすればWMPでHEVCを再生出来ます  
 
 HEVC+AACの配信方法  
 ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -vtag HEVC -flags -global_header -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa.exe http://localhost:8080
