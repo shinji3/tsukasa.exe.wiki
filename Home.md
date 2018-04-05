@@ -163,7 +163,7 @@ MPEG4とMP3の組み合わせならコーデックが無くてもWMP12で再生�
 
 技術的な情報  
 WMPでMMSプロトコルを使用した配信はURLをhttpt://かhttpu://にすればMediaFoundationで再生出来ます  
-WMPでMMSプロトコルを使用した配信はLAVFiltersをインストールしてURLをmmsh://にすればDirectShowで再生出来ます
+WMPでMMSプロトコルを使用した配信はLAVFiltersをインストールしてURLをmmsh://にすればDirectShowで再生出来ます  
 WMPを使わないでDirectShowを直接扱うプレイヤーを作ればMMSプロトコルでDirectShowで再生出来ます  
 WMPでMMSプロトコルを使用した配信を再生したい場合はDMOかVFWかACMのコーデックが必要です  
 WMPでMMSプロトコルを使用した配信をVFWで再生するにはICM_DECOMPRESSEX系の命令に対応する必要があります  
