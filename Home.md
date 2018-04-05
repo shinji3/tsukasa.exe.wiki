@@ -4,10 +4,10 @@ WMV(H264+AAC or MP3)配信のやり方
 WMV(H264+AAC or MP3)配信をWMPで再生する方法を見つけました  
 
 Kagamin2がhttptとhttpuに対応してる場合  
-配信URLのhttp://をhttpt://かhttpu://に変えてWMPで開くと再生が出来ます  
+配信URLのhttp:// をhttpt:// かhttpu:// に変えてWMPで開くと再生が出来ます  
 
 Kagamin2がhttptとhttpuに対応してない場合  
-LAVFiltersをインストールして配信URLのhttp://をmmsh://に変えてWMPで開くと再生が出来ます  
+LAVFiltersをインストールして配信URLのhttp:// をmmsh:// に変えてWMPで開くと再生が出来ます  
 
 LAVFilters
 https://github.com/Nevcairiel/LAVFilters/releases  
@@ -126,8 +126,8 @@ ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate n
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 
 技術的な情報  
-WMPでMMSプロトコルを使用した配信はURLをhttpt://かhttpu://にすればMediaFoundationで再生出来ます  
-WMPでMMSプロトコルを使用した配信はLAVFiltersをインストールしてURLをmmsh://にすればDirectShowで再生出来ます  
+WMPでMMSプロトコルを使用した配信はURLをhttpt:// かhttpu:// にすればMediaFoundationで再生出来ます  
+WMPでMMSプロトコルを使用した配信はLAVFiltersをインストールしてURLをmmsh:// にすればDirectShowで再生出来ます  
 WMPを使わないでDirectShowを直接扱うプレイヤーを作ればMMSプロトコルでDirectShowで再生出来ます  
 WMPでMMSプロトコルを使用した配信を再生したい場合はDMOかVFWかACMのコーデックが必要です  
 WMPでMMSプロトコルを使用した配信をVFWで再生するにはICM_DECOMPRESSEX系の命令に対応する必要があります  
