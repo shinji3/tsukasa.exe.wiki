@@ -9,12 +9,12 @@ Kagamin2がhttptとhttpuに対応してる場合
 Kagamin2がhttptとhttpuに対応してない場合  
 LAVFiltersをインストールして配信URLのhttp:// をmmsh:// に変えてWMPで開くと再生が出来ます  
 
-LAVFilters
+LAVFilters  
 https://github.com/Nevcairiel/LAVFilters/releases  
 
 もしくはWMV-Codec-Packをインストールして配信URLをWMPで開くと再生が出来ます  
 
-WMV-Codec-Pack
+WMV-Codec-Pack  
 https://github.com/shinji3/WMV-Codec-Pack/releases  
 
 ちゃんとKagamin2でリレーが出来るし動画のキャッシュも溜まらず配信がループすることもありません  
