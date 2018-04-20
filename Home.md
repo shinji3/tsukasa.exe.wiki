@@ -104,7 +104,7 @@ https://www.microsoft.com/ja-jp/store/p/hevc-video-extension/9n4wgh0z6vhq
 Windows10未満でもWMPとかpcwmpとかPeerstPlayerならLAVFiltersをインストールしてmmshで開けばHEVCとVP9とVP8を再生出来ます  
 PCRPlayerならLAVFiltersをインストールすればHEVCとVP9とVP8を再生出来ます  
 VLCならHEVCとVP9とVP8を再生出来ます  
-mpvはHEVCとVP9とVP8を再生出来ません  
+mpvはHEVCは再生出来ませんがVP9とVP8は再生出来ます  
 
 もしくはWMV-Codec-PackをインストールすればWMPでHEVCを再生出来ます  
 
