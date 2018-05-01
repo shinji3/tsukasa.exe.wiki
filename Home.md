@@ -97,19 +97,19 @@ ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate n
 
 H264+AAC以外の配信方法  
 
-Windows10だとhttptとhttpuはH264とAAC以外にもHEVCとVP9とVP8を再生出来ます  
+Windows10だとhttptとhttpuはH264とAAC以外にもHEVCとVP9とVP8とOpusを再生出来ます  
 ただしHEVCの場合は下のURLのコーデックをインストールする必要があります  
 https://www.microsoft.com/ja-jp/store/p/hevc-video-extension/9n4wgh0z6vhq
 
 Windows10未満でもWMPとかpcwmpとかPeerstPlayerならLAVFiltersをインストールしてmmshで開けばHEVCとVP9とVP8を再生出来ます  
 PCRPlayerならLAVFiltersをインストールすればHEVCとVP9とVP8を再生出来ます  
 VLCならHEVCとVP9とVP8を再生出来ます  
-mpvはHEVCは再生出来ませんがVP9とVP8は再生出来ます  
+mpvはVP9とVP8を再生出来ます  
 
 もしくはWMV-Codec-PackをインストールすればWMPでHEVCを再生出来ます  
 
-HEVC+AACの配信方法  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -tag:v HEVC -flags:v -global_header -x265-params bframes=0 -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080
+HEVC+Opusの配信方法  
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -tag:v HEVC -flags:v -global_header -x265-params bframes=0 -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080
 
 -tag:v HEVC -flags:v -global_headerが無いとWMPで再生できません  
 libx265の場合は-x265-params bframes=0が無いとhttptとhttpuで再生した時にカクつきます  
@@ -117,17 +117,17 @@ libx265の場合は-x265-params bframes=0が無いとhttptとhttpuで再生し�
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 ハードウェアエンコードしたい場合はlibx265の代わりにhevc_amfかhevc_nvencかhevc_qsvをお使いください。  
 
-VP8+AACの配信方法  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx -tag:v VP80 -flags:v +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080  
+VP9+Opusの配信方法  
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx-vp9 -tag:v VP90 -flags:v +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080  
 
--tag:v VP80 -flags:v +global_headerは念のために付けてください  
+-tag:v VP90 -flags:v +global_headerは念のために付けてください  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 
-VP9+AACの配信方法  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx-vp9 -tag:v VP90 -flags:v +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080  
+VP8+Opusの配信方法  
+ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx -tag:v VP80 -flags:v +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080  
 
--tag:v VP90 -flags:v +global_headerは念のために付けてください  
+-tag:v VP80 -flags:v +global_headerは念のために付けてください  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 
