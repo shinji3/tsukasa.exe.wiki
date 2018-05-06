@@ -88,7 +88,7 @@ ffmpegで使えるデバイスの一覧を出力させるコマンドです
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt  
 
 H264+AACの配信方法  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -tag:v H264 -flags:v -global_header -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080/  
+ffmpeg -rtbufsize 100M -f dshow -itsoffset 180 -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -tag:v H264 -flags:v -global_header -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -copyts -start_at_zero -map a -map v - | tsukasa http://127.0.0.1:8080/  
 
 -tag:v H264 -flags:v -global_headerが無いとWMPで再生できません  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
@@ -109,7 +109,7 @@ mpvはVP9とVP8を再生出来ます
 もしくはWMV-Codec-PackをインストールすればWMPでHEVCを再生出来ます  
 
 HEVC+Opusの配信方法  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -tag:v HEVC -flags:v -global_header -x265-params bframes=0 -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080/
+ffmpeg -rtbufsize 100M -f dshow -itsoffset 180 -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -tag:v HEVC -flags:v -global_header -x265-params bframes=0 -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -copyts -start_at_zero -map a -map v - | tsukasa http://127.0.0.1:8080/
 
 -tag:v HEVC -flags:v -global_headerが無いとWMPで再生できません  
 libx265の場合は-x265-params bframes=0が無いとhttptとhttpuで再生した時にカクつきます  
@@ -118,14 +118,14 @@ libx265の場合は-x265-params bframes=0が無いとhttptとhttpuで再生し�
 ハードウェアエンコードしたい場合はlibx265の代わりにhevc_amfかhevc_nvencかhevc_qsvをお使いください。  
 
 VP9+Opusの配信方法  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx-vp9 -tag:v VP90 -flags:v +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080/  
+ffmpeg -rtbufsize 100M -itsoffset 180 -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx-vp9 -tag:v VP90 -flags:v +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -copyts -start_at_zero -map a -map v - | tsukasa http://127.0.0.1:8080/  
 
 -tag:v VP90 -flags:v +global_headerは念のために付けてください  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
 -b:aは音声のビットレートです。-video_sizeは解像度です。-framerateはfpsです。  
 
 VP8+Opusの配信方法  
-ffmpeg -v error -stats -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx -tag:v VP80 -flags:v +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -map a -map v - | tsukasa http://127.0.0.1:8080/  
+ffmpeg -rtbufsize 100M -itsoffset 180 -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libvpx -tag:v VP80 -flags:v +global_header -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -copyts -start_at_zero -map a -map v - | tsukasa http://127.0.0.1:8080/  
 
 -tag:v VP80 -flags:v +global_headerは念のために付けてください  
 -b:vは動画のビットレートです。-maxrateと-bufsizeも-b:vと同じ値に設定します。これを設定しないとビットレートが暴走します。  
