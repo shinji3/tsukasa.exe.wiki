@@ -6,13 +6,7 @@ WMV(H264+AAC or MP3)配信をWMPで再生する方法を見つけました
 Kagamin2がhttptとhttpuに対応してる場合  
 配信URLのhttp:// をhttpt:// かhttpu:// に変えてWMPで開くと再生が出来ます  
 
-Kagamin2がhttptとhttpuに対応してない場合  
-LAVFiltersをインストールして配信URLのhttp:// をmmsh:// に変えてWMPで開くと再生が出来ます  
-
-LAVFilters  
-https://github.com/Nevcairiel/LAVFilters/releases  
-
-もしくはWMV-Codec-Packをインストールして配信URLをWMPで開くと再生が出来ます  
+Kagamin2がhttptとhttpuに対応してない場合はWMV-Codec-Packをインストールして配信URLをWMPで開くと再生が出来ます  
 
 WMV-Codec-Pack  
 https://github.com/shinji3/WMV-Codec-Pack/releases  
@@ -101,12 +95,10 @@ Windows10だとhttptとhttpuはH264とAAC以外にもHEVCとVP9とVP8とOpusを�
 ただしHEVCの場合は下のURLのコーデックをインストールする必要があります  
 https://www.microsoft.com/ja-jp/store/p/hevc-video-extension/9n4wgh0z6vhq
 
-Windows10未満でもWMPとかpcwmpとかPeerstPlayerならLAVFiltersをインストールしてmmshで開けばHEVCとVP9とVP8を再生出来ます  
+Windows10未満でもWMPとかpcwmpとかPeerstPlayerならWMV-Codec-PackをインストールすればHEVCを再生出来ます  
 PCRPlayerならLAVFiltersをインストールすればHEVCとVP9とVP8を再生出来ます  
 VLCならHEVCとVP9とVP8を再生出来ます  
 mpvはVP9とVP8を再生出来ます  
-
-もしくはWMV-Codec-PackをインストールすればWMPでHEVCを再生出来ます  
 
 HEVC+Opusの配信方法  
 ffmpeg -rtbufsize 100M -f dshow -itsoffset 180 -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx265 -tag:v HEVC -flags:v -global_header -x265-params bframes=0 -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a libopus -tag:a 0x704F -b:a 128k -f asf_stream -copyts -start_at_zero -map a -map v - | tsukasa http://127.0.0.1:8080/
@@ -133,7 +125,7 @@ ffmpeg -rtbufsize 100M -itsoffset 180 -f dshow -video_size 640x480 -framerate nt
 
 技術的な情報  
 WMPでMMSプロトコルを使用した配信はURLをhttpt:// かhttpu:// にすればMediaFoundationで再生出来ます  
-WMPでMMSプロトコルを使用した配信はLAVFiltersをインストールしてURLをmmsh:// にすればDirectShowで再生出来ます  
+WMPでMMSプロトコルを使用した配信はLAVFiltersをインストールしてURLをmmsh:// にすればDirectShowで再生出来ます※ただし音ズレします  
 WMPを使わないでDirectShowを直接扱うプレイヤーを作ればMMSプロトコルでDirectShowで再生出来ます  
 WMPでMMSプロトコルを使用した配信を再生したい場合はDMOかVFWかACMのコーデックが必要です  
 WMPでMMSプロトコルを使用した配信をVFWで再生するにはICM_DECOMPRESSEX系の命令に対応する必要があります  
