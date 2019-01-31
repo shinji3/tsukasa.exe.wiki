@@ -190,7 +190,6 @@ mpeg4 'M4S2'
 
 音声  
 OPUS   0x704F  
-VORBIS 0x566F  
 AAC    0x00FF  
 MP3    0x0055  
 
