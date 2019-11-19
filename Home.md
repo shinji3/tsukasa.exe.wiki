@@ -208,9 +208,9 @@ MP3    0x0055
 
 参考  
 https://github.com/FFmpeg/FFmpeg/blob/master/libavformat/riff.c  
-https://github.com/videolan/vlc/blob/master/include/vlc_codecs.h
-https://github.com/videolan/vlc/blob/master/include/vlc_fourcc.h
-https://github.com/videolan/vlc/blob/master/src/misc/fourcc_list.h
+https://github.com/videolan/vlc/blob/master/include/vlc_codecs.h  
+https://github.com/videolan/vlc/blob/master/include/vlc_fourcc.h  
+https://github.com/videolan/vlc/blob/master/src/misc/fourcc_list.h  
 https://msdn.microsoft.com/ja-jp/library/windows/desktop/aa370819(v=vs.85).aspx  
 https://msdn.microsoft.com/ja-jp/library/windows/desktop/aa372553(v=vs.85).aspx  
 C:\Program Files (x86)\Windows Kits\10\Include\version\um\mfapi.h  
